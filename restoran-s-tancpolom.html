@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ресторан с танцполом в Минске — Млын Руж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#130f10;
+    --bg-elevated:#22121a;
+    --bg-elevated-2:#2b151d;
+    --wine:#5e1320;
+    --wine-soft:#7a1c2b;
+    --red:#a3192b;
+    --gold:#c9a24a;
+    --gold-light:#e7cf97;
+    --text-primary:#f5ece0;
+    --text-secondary:#b9a89a;
+    --text-muted:#8a7868;
+    --border:rgba(201,162,74,0.22);
+    --border-soft:rgba(245,236,224,0.08);
+    --shadow-deep: 0 30px 60px -20px rgba(0,0,0,0.65);
+    --radius-l:22px;
+    --radius-m:14px;
+    --radius-s:8px;
+    --container:1320px;
+    --font-display:'Playfair Display', serif;
+    --font-body:'Manrope', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-base);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  .container{
+    width:100%;
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 40px;
+  }
+  .eyebrow{
+    font-family:var(--font-body);
+    font-size:13px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:24px;height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  h1,h2,h3{
+    font-family:var(--font-display);
+    margin:0;
+    color:var(--text-primary);
+    font-weight:600;
+    line-height:1.12;
+  }
+  h2{font-size:42px;letter-spacing:.01em;}
+  h3{font-size:22px;font-weight:600;}
+  p{margin:0;color:var(--text-secondary);line-height:1.65;font-size:16px;}
+  .section{padding:120px 0;position:relative;}
+  .section--tight{padding:90px 0;}
+  .section-head{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:18px;
+    margin-bottom:64px;
+  }
+  .section-head p{max-width:560px;font-size:17px;}
+  .divider-rule{
+    width:1px;height:48px;
+    background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin:0 auto;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.02em;
+    padding:17px 34px;
+    border-radius:999px;
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn--primary{
+    background:linear-gradient(135deg, var(--red), var(--wine-soft));
+    color:#fff6ea;
+    box-shadow:0 14px 30px -10px rgba(163,25,43,0.55);
+  }
+  .btn--primary:hover{transform:translateY(-2px); box-shadow:0 20px 36px -10px rgba(163,25,43,0.7);}
+  .btn--secondary{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--text-primary);
+  }
+  .btn--secondary:hover{border-color:var(--gold); color:var(--gold-light);}
+  .btn--ghost{
+    background:rgba(245,236,224,0.06);
+    color:var(--text-primary);
+    border:1px solid var(--border-soft);
+  }
+  .btn--ghost:hover{background:rgba(245,236,224,0.1);}
+  .btn--link{
+    background:none;border:none;padding:0;
+    color:var(--gold-light);
+    font-weight:700;font-size:14px;
+    display:inline-flex;align-items:center;gap:6px;
+    border-bottom:1px solid rgba(231,207,151,0.35);
+    border-radius:0;
+  }
+  .btn--link:hover{border-color:var(--gold-light);}
+  .btn--block{width:100%;justify-content:center;}
+
+  /* ===== HEADER ===== */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;
+    transition:background .3s ease, padding .3s ease, border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  .site-header.is-scrolled{
+    background:rgba(19,15,16,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .site-header .container{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .logo{
+    font-family:var(--font-display);
+    font-size:22px;
+    letter-spacing:.06em;
+    color:var(--text-primary);
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo span{color:var(--gold);}
+  .nav{display:flex;align-items:center;gap:30px;}
+  .nav a{
+    font-size:14px;font-weight:600;color:var(--text-secondary);
+    position:relative;padding:6px 0;transition:color .2s ease;
+  }
+  .nav a:hover{color:var(--text-primary);}
+  .nav a.active{color:var(--gold-light);}
+  .header-right{display:flex;align-items:center;gap:18px;}
+  .phone-link{font-weight:700;font-size:15px;letter-spacing:.01em;display:flex;align-items:center;gap:8px;color:var(--text-primary);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:24px;height:2px;background:var(--gold-light);display:block;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:flex-end;
+    padding-top:160px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 22% 18%, rgba(201,162,74,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 82% 12%, rgba(163,25,43,0.28), transparent 60%),
+      radial-gradient(ellipse 1100px 700px at 50% 100%, rgba(94,19,32,0.55), transparent 70%),
+      linear-gradient(180deg, #0d0a0b 0%, #1a1011 40%, #120c0d 100%);
+  }
+  .hero-bg::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(245,236,224,0.025) 0px, rgba(245,236,224,0.025) 1px, transparent 1px, transparent 14px);
+    mix-blend-mode:overlay;
+  }
+  .spotlight{
+    position:absolute;
+    top:-10%;
+    width:340px;height:160%;
+    background:linear-gradient(180deg, rgba(231,207,151,0.16), transparent 70%);
+    transform:rotate(18deg);
+    filter:blur(6px);
+    animation:sweep 9s ease-in-out infinite;
+    opacity:.7;
+  }
+  .spotlight--2{
+    animation-delay:3s;
+    background:linear-gradient(180deg, rgba(163,25,43,0.18), transparent 70%);
+  }
+  @keyframes sweep{
+    0%,100%{ left:8%; }
+    50%{ left:55%; }
+  }
+  .hero-content{position:relative;z-index:2;width:100%;padding-bottom:84px;}
+  .breadcrumbs{
+    display:flex;gap:8px;align-items:center;
+    font-size:13px;color:var(--text-muted);
+    margin-bottom:28px;
+  }
+  .breadcrumbs a{color:var(--text-muted);}
+  .breadcrumbs a:hover{color:var(--gold-light);}
+  .breadcrumbs span{color:var(--text-secondary);}
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 68px);
+    max-width:880px;
+    margin-bottom:22px;
+  }
+  .hero h1 em{color:var(--gold-light);font-style:italic;}
+  .hero-sub{
+    font-size:19px;
+    max-width:560px;
+    color:var(--text-secondary);
+    margin-bottom:40px;
+  }
+  .hero-ctas{display:flex;gap:16px;margin-bottom:52px;flex-wrap:wrap;}
+  .hero-benefits{
+    display:flex;gap:14px;flex-wrap:wrap;
+    border-top:1px solid var(--border-soft);
+    padding-top:32px;
+  }
+  .chip{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:10px 18px;
+    font-size:13.5px;font-weight:600;
+    color:var(--text-secondary);
+    background:rgba(245,236,224,0.03);
+  }
+  .chip svg{width:16px;height:16px;flex-shrink:0;stroke:var(--gold);}
+
+  /* ===== PILLARS (3 в 1) ===== */
+  .pillars-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .pillar-card{
+    background:linear-gradient(160deg, var(--bg-elevated), var(--bg-base));
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius-l);
+    padding:36px 32px 40px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .pillar-card:hover{transform:translateY(-6px);border-color:var(--border);}
+  .pillar-card .num{
+    font-family:var(--font-display);
+    font-size:13px;color:var(--gold);
+    letter-spacing:.12em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .pillar-icon{
+    width:54px;height:54px;border-radius:50%;
+    background:rgba(201,162,74,0.1);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:24px;
+  }
+  .pillar-icon svg{width:24px;height:24px;stroke:var(--gold-light);}
+  .pillar-card h3{margin-bottom:12px;}
+  .pillar-card p{font-size:15px;}
+
+  /* ===== PROMO TWO-COLUMN ===== */
+  .promo{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:0;
+    align-items:stretch;
+    border-radius:var(--radius-l);
+    overflow:hidden;
+    border:1px solid var(--border-soft);
+  }
+  .promo--reverse{grid-template-columns:.95fr 1.05fr;}
+  .promo--reverse .promo-media{order:2;}
+  .promo--reverse .promo-text{order:1;}
+  .promo-media{
+    position:relative;
+    min-height:520px;
+    background-size:cover;
+    background-position:center;
+  }
+  .promo-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(120deg, rgba(19,15,16,.55), rgba(19,15,16,.05));
+  }
+  .promo-media-dance{
+    background:
+      radial-gradient(circle at 30% 30%, rgba(231,207,151,0.5), transparent 45%),
+      radial-gradient(circle at 70% 60%, rgba(163,25,43,0.55), transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(122,28,43,0.6), transparent 40%),
+      linear-gradient(160deg, #1d1012, #0c0809);
+  }
+  .promo-media-food{
+    background:
+      radial-gradient(circle at 65% 25%, rgba(201,162,74,0.35), transparent 50%),
+      linear-gradient(160deg, #241318, #110b0c);
+  }
+  .promo-text{
+    background:var(--bg-elevated);
+    padding:64px 56px;
+    display:flex;flex-direction:column;
+    justify-content:center;
+    gap:26px;
+  }
+  .check-list{display:flex;flex-direction:column;gap:14px;}
+  .check-item{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;color:var(--text-secondary);}
+  .check-item svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;stroke:var(--gold);}
+  .promo-text .btn{align-self:flex-start;margin-top:8px;}
+
+  /* ===== TIMELINE ===== */
+  .timeline-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+  }
+  .timeline-row::before{
+    content:"";
+    position:absolute;top:27px;left:6%;right:6%;height:1px;
+    background:linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+  }
+  .tl-step{
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+    padding:0 18px;
+    position:relative;
+  }
+  .tl-icon{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--bg-elevated);
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;position:relative;z-index:2;
+  }
+  .tl-icon svg{width:24px;height:24px;stroke:var(--gold-light);}
+  .tl-time{font-family:var(--font-display);font-size:20px;color:var(--gold-light);margin-bottom:8px;}
+  .tl-step p{font-size:14.5px;}
+  .timeline-cta{display:flex;justify-content:center;margin-top:56px;}
+
+  /* ===== MENU LINK CARDS ===== */
+  .menu-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+  .menu-link-card{
+    flex:1;min-width:150px;
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:20px 18px;
+    display:flex;flex-direction:column;gap:10px;
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .menu-link-card:hover{background:rgba(201,162,74,0.07);border-color:var(--gold);}
+  .menu-link-card svg{width:20px;height:20px;stroke:var(--gold);}
+  .menu-link-card span{font-size:14px;font-weight:700;color:var(--text-primary);}
+
+  /* ===== OCCASIONS ===== */
+  .occasions-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .occasion-card{
+    background:var(--bg-elevated);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius-m);
+    padding:28px 24px;
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .occasion-card:hover{transform:translateY(-4px);border-color:var(--border);background:var(--bg-elevated-2);}
+  .occasion-card svg{width:26px;height:26px;stroke:var(--gold-light);}
+  .occasion-card h3{font-size:18px;}
+  .occasion-card p{font-size:14px;}
+  .occasion-card a.btn--link{margin-top:4px;}
+
+  .promo-banner{
+    margin-top:36px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:24px;flex-wrap:wrap;
+    background:linear-gradient(120deg, var(--wine), var(--bg-elevated));
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:30px 38px;
+  }
+  .promo-banner h3{font-size:20px;margin-bottom:6px;}
+  .promo-banner p{font-size:14.5px;color:var(--text-secondary);max-width:520px;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(231,207,151,0.12);
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 14px;border-radius:999px;
+    margin-bottom:14px;
+  }
+
+  /* ===== ZONES ===== */
+  .zones-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .zone-card{
+    border-radius:var(--radius-m);
+    border:1px solid var(--border-soft);
+    overflow:hidden;
+    background:var(--bg-elevated);
+  }
+  .zone-media{
+    height:160px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(201,162,74,0.3), transparent 55%),
+      linear-gradient(160deg, #271419, #120a0c);
+  }
+  .zone-body{padding:22px 20px;display:flex;flex-direction:column;gap:8px;}
+  .zone-body h3{font-size:16.5px;}
+  .zone-body p{font-size:13.5px;}
+  .banquet-banner{
+    margin-top:24px;
+    display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+    border:1px dashed var(--border);
+    border-radius:var(--radius-m);
+    padding:26px 34px;
+  }
+  .banquet-banner .num{
+    font-family:var(--font-display);
+    font-size:44px;color:var(--gold-light);line-height:1;
+  }
+  .banquet-banner .num span{font-size:16px;display:block;color:var(--text-secondary);font-family:var(--font-body);margin-top:4px;}
+
+  /* ===== CONDITIONS ===== */
+  .conditions-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .info-card{
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius-m);
+    padding:30px 26px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .info-card .ic{
+    width:42px;height:42px;border-radius:50%;
+    background:rgba(201,162,74,0.1);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .info-card .ic svg{width:19px;height:19px;stroke:var(--gold);}
+  .info-card h3{font-size:17px;}
+  .info-card p{font-size:14.5px;}
+
+  /* ===== FAQ ===== */
+  .faq-list{display:flex;flex-direction:column;gap:0;max-width:760px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--border-soft);}
+  .faq-q{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 4px;cursor:pointer;
+    font-weight:700;font-size:16px;color:var(--text-primary);
+  }
+  .faq-q svg{width:18px;height:18px;stroke:var(--gold);transition:transform .25s ease;flex-shrink:0;margin-left:18px;}
+  .faq-item.open .faq-q svg{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 4px 24px;font-size:14.5px;}
+
+  /* ===== BOOKING ===== */
+  .booking-section{
+    background:linear-gradient(180deg, var(--bg-elevated), var(--bg-base));
+  }
+  .booking-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:48px;
+    align-items:start;
+  }
+  .booking-form{
+    background:var(--bg-base);
+    border:1px solid var(--border);
+    border-radius:var(--radius-l);
+    padding:44px;
+    box-shadow:var(--shadow-deep);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+  .field label{font-size:13px;color:var(--text-secondary);font-weight:600;}
+  .field input,.field textarea{
+    background:rgba(245,236,224,0.04);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius-s);
+    padding:14px 16px;
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:var(--text-muted);}
+  .field input:focus,.field textarea:focus{border-color:var(--gold); background:rgba(201,162,74,0.06);}
+  .field textarea{resize:vertical;min-height:90px;}
+  .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--border-soft);border-radius:var(--radius-s);overflow:hidden;width:fit-content;}
+  .stepper button{
+    background:rgba(245,236,224,0.04);border:none;color:var(--gold-light);
+    width:42px;height:42px;font-size:18px;cursor:pointer;
+  }
+  .stepper button:hover{background:rgba(201,162,74,0.12);}
+  .stepper span{width:48px;text-align:center;font-weight:700;}
+  .consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-muted);margin:16px 0 22px;}
+  .consent input{margin-top:3px;accent-color:var(--gold);}
+  .consent a{color:var(--gold-light);border-bottom:1px solid rgba(231,207,151,.4);}
+  .captcha-stub{
+    border:1px dashed var(--border-soft);
+    border-radius:var(--radius-s);
+    padding:14px 16px;
+    font-size:12.5px;color:var(--text-muted);
+    margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .contact-card{
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius-l);
+    padding:40px 36px;
+    display:flex;flex-direction:column;gap:26px;
+  }
+  .contact-row{display:flex;gap:14px;align-items:flex-start;}
+  .contact-row .ic{
+    width:40px;height:40px;border-radius:50%;flex-shrink:0;
+    background:rgba(201,162,74,0.1);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .contact-row .ic svg{width:18px;height:18px;stroke:var(--gold);}
+  .contact-row strong{display:block;font-size:15.5px;font-weight:700;margin-bottom:4px;}
+  .contact-row span{font-size:14px;color:var(--text-secondary);}
+  .social-row{display:flex;gap:12px;margin-top:6px;}
+  .social-row a{
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .social-row a:hover{border-color:var(--gold);background:rgba(201,162,74,0.1);}
+  .social-row svg{width:16px;height:16px;stroke:var(--gold-light);}
+
+  /* ===== FOOTER ===== */
+  .site-footer{
+    border-top:1px solid var(--border-soft);
+    padding:56px 0 36px;
+  }
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:40px;}
+  .footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+  .footer-col h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+  .footer-col li{margin-bottom:10px;}
+  .footer-col a{font-size:14px;color:var(--text-secondary);}
+  .footer-col a:hover{color:var(--text-primary);}
+  .footer-bottom{
+    border-top:1px solid var(--border-soft);
+    padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12.5px;color:var(--text-muted);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:1280px){
+    .container{padding:0 32px;}
+    h2{font-size:36px;}
+    .hero h1{font-size:clamp(36px,6vw,56px);}
+    .zones-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (max-width:1024px){
+    .pillars-grid{grid-template-columns:1fr;}
+    .promo, .promo--reverse{grid-template-columns:1fr;}
+    .promo--reverse .promo-media,.promo--reverse .promo-text{order:initial;}
+    .promo-media{min-height:320px;}
+    .promo-text{padding:48px 40px;}
+    .occasions-grid{grid-template-columns:repeat(2,1fr);}
+    .conditions-grid{grid-template-columns:1fr;}
+    .timeline-row{grid-template-columns:repeat(2,1fr);row-gap:40px;}
+    .timeline-row::before{display:none;}
+    .booking-grid{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:768px){
+    .container{padding:0 22px;}
+    .nav{display:none;}
+    .burger{display:flex;}
+    .section{padding:80px 0;}
+    h2{font-size:30px;}
+    .hero{min-height:auto;padding-top:120px;padding-bottom:8px;}
+    .hero-content{padding-bottom:48px;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;justify-content:center;}
+    .hero-benefits{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;margin:0 -22px;padding-left:22px;padding-right:22px;}
+    .zones-grid{grid-template-columns:1fr 1fr;}
+    .occasions-grid{grid-template-columns:1fr;}
+    .menu-links{flex-direction:column;}
+    .form-row{grid-template-columns:1fr;}
+    .promo-banner,.banquet-banner{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (max-width:480px){
+    .zones-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .hero-sub{font-size:16px;}
+    .promo-text{padding:40px 26px;}
+    .booking-form{padding:30px 22px;}
+    .contact-card{padding:30px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <a href="#" class="logo">Млын <span>Руж</span></a>
+    <nav class="nav">
+      <a href="#">Меню</a>
+      <a href="#">Афиша</a>
+      <a href="#">О ресторане</a>
+      <a href="#" class="active">Услуги</a>
+      <a href="#">Контакты</a>
+      <a href="#">Акции</a>
+    </nav>
+    <div class="header-right">
+      <a href="tel:+375291819819" class="phone-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.94.69 2.85a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.85.69A2 2 0 0 1 22 16.92z"/></svg>
+        +375 (29) 1-819-819
+      </a>
+      <a href="#booking" class="btn btn--primary" style="padding:12px 24px;font-size:13.5px;">Забронировать</a>
+      <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="spotlight"></div>
+    <div class="spotlight spotlight--2"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="breadcrumbs">
+      <a href="#">Главная</a><span>/</span><a href="#">Услуги</a><span>/</span><span>Ресторан с танцполом</span>
+    </div>
+    <h1>Ресторан с танцполом <em>в Минске</em></h1>
+    <p class="hero-sub">Ужин, живая музыка, шоу-программа и дискотека до 05:00 — в самом сердце города, на ул. Кальварийской, 1.</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn btn--primary">Забронировать столик</a>
+      <a href="#" class="btn btn--secondary">Посмотреть меню</a>
+    </div>
+    <div class="hero-benefits">
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Танцпол у сцены</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>Дискотека до 05:00</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Живая музыка</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z"/><circle cx="12" cy="12" r="3"/></svg>Шоу-программа</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-3-8-6.5-8-11a8 8 0 0 1 16 0c0 4.5-4 8-8 11z"/></svg>Центр Минска</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMAT 3 в 1 ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Формат вечера</span>
+      <h2>Ресторан-кабаре: ужин, шоу <br>и танцы в одном месте</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <span class="num">01</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3z"/><path d="M18 22v-7"/></svg></div>
+        <h3>Ресторан</h3>
+        <p>Авторская европейская, белорусская и восточная кухня, гриль и барбекю, винная карта и коктейли собственной разработки.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="num">02</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Шоу</h3>
+        <p>Кабаре-номера, канкан, элементы бурлеска и световые эффекты — каждый вечер своя постановка с харизматичной ведущей.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="num">03</span>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+        <h3>Дискотека</h3>
+        <p>После шоу — DJ, просторный танцпол у сцены и музыка для взрослой аудитории до 05:00 утра.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТАНЦПОЛ / ГЛАВНЫЙ ПРОДАЮЩИЙ БЛОК ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="promo">
+      <div class="promo-media promo-media-dance"></div>
+      <div class="promo-text">
+        <span class="eyebrow">Танцпол и дискотека до утра</span>
+        <h2 style="font-size:34px;">Танцуйте у сцены, <br>а не в углу зала</h2>
+        <div class="check-list">
+          <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Просторный танцпол прямо перед сценой</div>
+          <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>DJ выходит сразу после шоу-программы</div>
+          <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Музыка для взрослой, респектабельной аудитории</div>
+          <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Танцуйте рядом со своим столиком — без очередей и толкотни</div>
+          <div class="check-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Работаем до 05:00 — вечер не заканчивается рано</div>
+        </div>
+        <a href="#booking" class="btn btn--primary">Забронировать место у сцены</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE: КАК ПРОХОДИТ ВЕЧЕР ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Сценарий вечера</span>
+      <h2>Как проходит вечер</h2>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-step">
+        <div class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 3h14l-1 9a6 6 0 0 1-12 0L5 3z"/><path d="M12 18v3M8 21h8"/></svg></div>
+        <div class="tl-time">19:00</div>
+        <p>Ужин и напитки</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="tl-time">20:00</div>
+        <p>Живая музыка</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7c2-2 4-2 8-2s6 0 8 2"/><path d="M4 7v6c2 2 4 2 8 2s6 0 8-2V7"/><path d="M9 9v6M15 9v6"/></svg></div>
+        <div class="tl-time">21:00</div>
+        <p>Шоу-программа кабаре</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+        <div class="tl-time">После шоу</div>
+        <p>DJ и дискотека до 05:00</p>
+      </div>
+    </div>
+    <div class="timeline-cta"><a href="#" class="btn btn--secondary">Смотреть афишу</a></div>
+  </div>
+</section>
+
+<!-- ============ КУХНЯ / ГДЕ ПОУЖИНАТЬ ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="promo promo--reverse">
+      <div class="promo-media promo-media-food"></div>
+      <div class="promo-text">
+        <span class="eyebrow">Кухня и напитки</span>
+        <h2 style="font-size:34px;">Поужинать так, <br>чтобы потом не уходить</h2>
+        <p>Европейская, белорусская и восточная кухня в авторской интерпретации: холодные и горячие закуски, блюда из мяса и рыбы, позиции на гриле для больших компаний. К столу — вино, крепкий алкоголь и коктейли собственной разработки, а для ценителей дымных вечеров — кальян.</p>
+        <div class="menu-links">
+          <a href="#" class="menu-link-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19h16M6 19V9a6 6 0 0 1 12 0v10"/></svg><span>Основное меню</span></a>
+          <a href="#" class="menu-link-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span>Банкетное меню</span></a>
+          <a href="#" class="menu-link-card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 3h14l-1 9a6 6 0 0 1-12 0L5 3z"/><path d="M12 18v3M8 21h8"/></svg><span>Коктейльная карта</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ДЛЯ КАКИХ ПОВОДОВ ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Поводы для вечера</span>
+      <h2>Для каких поводов подходит</h2>
+    </div>
+    <div class="occasions-grid">
+      <div class="occasion-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-7a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v7"/><circle cx="12" cy="6" r="3"/></svg>
+        <h3>День рождения</h3>
+        <p>Фирменное поздравление и особое предложение по напиткам.</p>
+        <a href="#" class="btn--link">Узнать больше →</a>
+      </div>
+      <div class="occasion-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        <h3>Юбилей</h3>
+        <p>Скидка 15% имениннику при предзаказе от 130 руб./чел.</p>
+        <a href="#" class="btn--link">Узнать больше →</a>
+      </div>
+      <div class="occasion-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21V12h6v9"/></svg>
+        <h3>Корпоратив</h3>
+        <p>Организация «под ключ» без аренды зала и бюрократии.</p>
+        <a href="#" class="btn--link">Узнать больше →</a>
+      </div>
+      <div class="occasion-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-3-8-6.5-8-11a8 8 0 0 1 16 0c0 4.5-4 8-8 11z"/></svg>
+        <h3>Девичник</h3>
+        <p>Камерные VIP-зоны и атмосфера праздника для компании подруг.</p>
+        <a href="#" class="btn--link">Узнать больше →</a>
+      </div>
+      <div class="occasion-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v6M9 5h6"/><path d="M5 21h14M7 21V11a5 5 0 0 1 10 0v10"/></svg>
+        <h3>Свадьба</h3>
+        <p>Банкетный зал до 350 гостей и шестиметровые потолки.</p>
+        <a href="#" class="btn--link">Узнать больше →</a>
+      </div>
+      <div class="occasion-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2 21v-1a5 5 0 0 1 5-5h2M14 21v-1a5 5 0 0 1 5-5h0"/></svg>
+        <h3>Встреча с друзьями</h3>
+        <p>Ужин, шоу и танцы без лишнего повода — просто отличный вечер.</p>
+        <a href="#booking" class="btn--link">Забронировать →</a>
+      </div>
+    </div>
+    <div class="promo-banner">
+      <div>
+        <span class="badge">Спецпредложение</span>
+        <h3>Скидка имениннику 15%</h3>
+        <p>При предзаказе от 130 руб./чел. — плюс возможность принести свои напитки.</p>
+      </div>
+      <a href="#booking" class="btn btn--ghost">Уточнить условия</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЗАЛ, СЦЕНА И ПОСАДКА ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Расположение гостей</span>
+      <h2>Зал, сцена и посадка</h2>
+    </div>
+    <div class="zones-grid">
+      <div class="zone-card">
+        <div class="zone-media"></div>
+        <div class="zone-body">
+          <h3>Первый этаж</h3>
+          <p>Столики с видом на сцену и танцпол.</p>
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-media"></div>
+        <div class="zone-body">
+          <h3>VIP-зоны у сцены</h3>
+          <p>Отделены шторами — ужин в более уединённой обстановке.</p>
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-media"></div>
+        <div class="zone-body">
+          <h3>Балкон, 2-й уровень</h3>
+          <p>Панорамный обзор на сцену и зал.</p>
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-media"></div>
+        <div class="zone-body">
+          <h3>Отдельная VIP-комната</h3>
+          <p>Камерное пространство для вечера в узком кругу (вместимость уточняется).</p>
+        </div>
+      </div>
+    </div>
+    <div class="banquet-banner">
+      <div class="num">350<span>гостей в банкетном зале</span></div>
+      <p style="max-width:480px;">Шестиметровые потолки и зал без колонн — пространство подходит для свадеб, юбилеев и крупных корпоративов любого масштаба.</p>
+      <a href="#booking" class="btn btn--secondary" style="margin-left:auto;">Подобрать столик</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РАСПИСАНИЕ, ЦЕНЫ, УСЛОВИЯ ============ -->
+<section class="section">
+  <div class="container">
+    <div class="conditions-grid">
+      <div class="info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-3-8-6.5-8-11a8 8 0 0 1 16 0c0 4.5-4 8-8 11z"/></svg></div>
+        <h3>Адрес</h3>
+        <p>г. Минск, ул. Кальварийская, 1 — в самом центре города.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Режим работы</h3>
+        <p>Ресторан: Чт–Вс, 19:00–05:00.<br>Администратор: Пн–Сб, 11:00–19:00.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Бронирование</h3>
+        <p>Рекомендуем бронировать заранее. Стоимость входа уточняется при бронировании.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Вопросы и ответы</span>
+      <h2>Часто спрашивают</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <div class="faq-q">Включает ли бронирование столика доступ к шоу и танцполу?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="faq-a"><p>Да. Бронируя столик, вы автоматически получаете доступ к шоу-программе и дискотеке — отдельная плата за вход не требуется.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Для какого возраста подходит дискотека?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="faq-a"><p>Программа ориентирована на взрослую аудиторию: вечер начинается с живой музыки, а ночная дискотека сочетает современные хиты и ретро-композиции.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Можно ли прийти большой компанией без предварительного звонка?<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        <div class="faq-a"><p>Можно, но в выходные и праздничные дни мы рекомендуем бронировать столик заранее — это позволит выбрать лучшие места для всей компании.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ БРОНИРОВАНИЕ ============ -->
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Финальный шаг</span>
+      <h2>Забронировать столик</h2>
+      <p>Время работы администратора — с 11:00 до 19:00. Заблаговременное бронирование позволяет выбрать лучшие места.</p>
+    </div>
+    <div class="booking-grid">
+      <form class="booking-form" onsubmit="return false;">
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Как к вам обращаться">
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Телефон *</label>
+            <input type="tel" placeholder="+375 (29) 000-00-00" required>
+          </div>
+          <div class="field">
+            <label>Количество гостей</label>
+            <div class="stepper">
+              <button type="button" onclick="changeGuests(-1)">−</button>
+              <span id="guestCount">2</span>
+              <button type="button" onclick="changeGuests(1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Дата</label>
+            <input type="date">
+          </div>
+          <div class="field">
+            <label>Время</label>
+            <input type="time">
+          </div>
+        </div>
+        <div class="field">
+          <label>Сообщение</label>
+          <textarea placeholder="Пожелания по столику, повод, особые запросы"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox">
+          Даю согласие на обработку персональных данных в соответствии с <a href="#">Политикой конфиденциальности</a>
+        </label>
+        <div class="captcha-stub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a7868" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          reCAPTCHA — проверка на бота
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Отправить заявку</button>
+      </form>
+
+      <div class="contact-card">
+        <h3 style="font-size:20px;">Контакты</h3>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.94.69 2.85a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.85.69A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><strong>Телефон</strong><span>+375 (29) 1-819-819</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg></div>
+          <div><strong>E-mail</strong><span>manager@mlynruzh.by</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-3-8-6.5-8-11a8 8 0 0 1 16 0c0 4.5-4 8-8 11z"/></svg></div>
+          <div><strong>Адрес</strong><span>г. Минск, ул. Кальварийская, 1</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div><strong>Режим администратора</strong><span>Пн–Сб, 11:00–19:00</span></div>
+        </div>
+        <div class="social-row">
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 1 1-4-7.2"/><path d="M21 11.5L13 13l1.5-8"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="logo">Млын <span>Руж</span></a>
+        <p style="margin-top:14px;max-width:280px;font-size:14px;">Ресторан-кабаре в центре Минска: ужин, шоу и танцы до утра.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Меню и услуги</h4>
+          <ul>
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">Основное меню</a></li>
+            <li><a href="#">Банкетное меню</a></li>
+            <li><a href="#">Коктейльная карта</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#">О ресторане</a></li>
+            <li><a href="#">Афиша</a></li>
+            <li><a href="#">Контакты</a></li>
+            <li><a href="#">Акции</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="tel:+375291819819">+375 (29) 1-819-819</a></li>
+            <li><a href="#">manager@mlynruzh.by</a></li>
+            <li><a href="#">Кальварийская, 1, Минск</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>ОДО «МР-2009». Концептуальный макет страницы, подготовлен для сборки в Figma.</span>
+      <span>© Млын Руж</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
+  });
+
+  // guest stepper
+  let guests = 2;
+  function changeGuests(delta){
+    guests = Math.max(1, guests + delta);
+    document.getElementById('guestCount').textContent = guests;
+  }
+
+  // faq accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+  // init first open faq height
+  window.addEventListener('load', () => {
+    const openItem = document.querySelector('.faq-item.open .faq-a');
+    if(openItem) openItem.style.maxHeight = openItem.scrollHeight + 'px';
+  });
+</script>
+
+</body>
+</html>
